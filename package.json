@@ -1,0 +1,43 @@
+{
+  "name": "kou-sozo",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@astrojs/react": "^4.2.0",
+    "@astrojs/tailwind": "^5.1.0",
+    "@astrojs/vercel": "^9.0.4",
+    "@builder.io/qwik": "^1.12.0",
+    "@builder.io/qwik-city": "^1.12.0",
+    "@qwikdev/astro": "^0.4.0",
+    "@tsparticles/react": "^3.0.0",
+    "@tsparticles/slim": "^3.8.0",
+    "astro": "^5.2.5",
+    "canvas-confetti": "^1.9.4",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.34.0",
+    "gsap": "^3.12.5",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "simple-icons": "^16.9.0",
+    "swr": "^2.4.0",
+    "tailwind-merge": "^3.4.1",
+    "tailwindcss": "^3.4.17",
+    "tsparticles": "^3.8.0",
+    "typescript": "^5.7.3",
+    "vanilla-tilt": "^1.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.2.3",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3"
+  }
+}

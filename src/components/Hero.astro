@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+// We would use Image component if we had the file, but for now we use img tag with public path
+import TextScramble from './TextScramble';
+import TextScrambleCycle from './TextScrambleCycle';
+import { SparklesCore } from './SparklesCore';
+---
+
+<section class="min-h-[60vh] flex flex-col items-center justify-center relative py-20 px-4">
+  
+  <div class="absolute inset-0 w-full h-full pointer-events-none">
+      <SparklesCore
+          client:idle
+          id="tsparticlesfullpage"
+          background="transparent"
+          minSize={0.6}
+          maxSize={1.4}
+          particleDensity={100}
+          className="w-full h-full"
+          particleColor="#FFFFFF"
+      />
+  </div>
+
+  {/* Avatar Container with Tilt Effect via vanilla-tilt (we'll init it in client script) */}
+  <div class="relative group cursor-pointer perspective-1000 mb-8 z-10" id="hero-avatar">
+    <div class="absolute -inset-1 bg-gradient-to-r from-neon-cyan to-neon-purple rounded-full blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
+    <div class="relative w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden border-2 border-white/20 glass">
+      <img 
+        src="/avatars/kou-avatar.svg" 
+        alt="Kou Avatar" 
+        class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110"
+        width="160"
+        height="160"
+      />
+    </div>
+  </div>
+
+  <h1 class="text-5xl sm:text-7xl font-bold tracking-[-0.05em] text-center mb-4 leading-tight z-10">
+    <span class="bg-clip-text text-transparent bg-gradient-to-r from-neon-cyan via-white to-neon-purple animate-pulse-glow">
+      <TextScrambleCycle client:visible texts={["KOU", "GHANI"]} interval={4000} />
+    </span>
+  </h1>
+
+  <p class="text-xl sm:text-2xl text-gray-400 text-center max-w-lg font-light tracking-wide z-10">
+    Creative Engineer | <span class="text-white font-medium">Samarinda</span> → World 🌍
+  </p>
+
+</section>
+
+<script>
+  import VanillaTilt from 'vanilla-tilt';
+  
+  const avatar = document.getElementById('hero-avatar');
+  if (avatar) {
+    VanillaTilt.init(avatar, {
+      max: 25,
+      speed: 400,
+      glare: true,
+      "max-glare": 0.5,
+      scale: 1.1
+    });
+
+    // Easter egg: Confetti on double click
+    avatar.addEventListener('dblclick', async () => {
+        const confetti = (await import('canvas-confetti')).default;
+        confetti({
+            particleCount: 100,
+            spread: 70,
+            origin: { y: 0.6 },
+            colors: ['#00f5ff', '#bd00ff', '#ffffff']
+        });
+    });
+  }
+</script>

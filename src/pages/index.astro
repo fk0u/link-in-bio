@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import ApplePlaylist from '../components/ApplePlaylist.astro';
+import LinkCard from '../components/LinkCard';
+import GithubStats from '../components/GithubStats';
+import ParticlesBackground from '../components/ParticlesBackground';
+import { links } from '../data/links';
+import CustomCursor from '../components/CustomCursor';
+import NoiseOverlay from '../components/NoiseOverlay.astro';
+import TechStack from '../components/TechStack';
+import MobileDock from '../components/MobileDock';
+
+// ... other imports
+---
+
+<Layout title="KOU | Creative Engineer">
+  
+  <CustomCursor client:load />
+  <NoiseOverlay />
+  <ParticlesBackground client:only="react" />
+
+  <MobileDock client:load />
+
+  <main class="relative z-10 container mx-auto px-4 pb-32 overflow-hidden">
+    
+    <div class="animate-fade-in-up animation-delay-100">
+        <Hero />
+    </div>
+
+    <div class="animate-fade-in-up animation-delay-200">
+        <TechStack client:visible />
+    </div>
+
+    <section class="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 mb-20 animate-fade-in-up animation-delay-300">
+      {links.map((link, index) => (
+        <div class={link.type === 'primary' ? 'col-span-2 md:col-span-2' : 'col-span-1'}>
+            <LinkCard 
+                client:visible 
+                label={link.label} 
+                url={link.url} 
+                icon={link.icon} 
+                preview={link.preview}
+                type={link.type as any} 
+            />
+        </div>
+      ))}
+    </section>
+
+    <section class="mb-20 animate-fade-in-up animation-delay-500">
+        <h2 class="text-3xl font-bold text-center mb-8 text-transparent bg-clip-text bg-gradient-to-r from-neon-purple to-white">
+            Open Source
+        </h2>
+        <GithubStats client:only="react" />
+    </section>
+
+    <div class="animate-fade-in-up animation-delay-700">
+        <ApplePlaylist />
+    </div>
+
+    <footer class="text-center text-gray-500 text-sm mt-20 pb-8 animate-fade-in-up animation-delay-900">
+        <p class="mb-2">Made with <span class="text-red-500">❤️</span> in Samarinda</p>
+        <p>&copy; {new Date().getFullYear()} KOU. All rights reserved.</p>
+    </footer>
+
+  </main>
+</Layout>
